@@ -1,0 +1,15 @@
+{
+  "name": "bls12_381-rattle",
+  "owner": {
+    "name": "jiayaoqijia",
+    "url": "https://github.com/jiayaoqijia"
+  },
+  "description": "Use bls12_381-rattle, the curve BLS12-381 with pairings and BLS signatures for Rattle: proved never to panic, field arithmetic proved, all other results tested.",
+  "plugins": [
+    {
+      "name": "bls12_381-rattle",
+      "source": "./",
+      "description": "Use bls12_381-rattle, the curve BLS12-381 with pairings and BLS signatures for Rattle: proved never to panic, field arithmetic proved, all other results tested."
+    }
+  ]
+}

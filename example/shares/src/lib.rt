@@ -1,0 +1,23 @@
+// Copyright 2026 The bls12_381-rattle Authors
+// SPDX-License-Identifier: GPL-3.0-only
+
+//! A function with a contract of its own, which follows from those of the scalar field.
+
+#![targets("x86_64-linux")]
+
+use bls12_381::{Fr, FrLaws};
+
+ghost { from Rattle.bls12_381.specs use ReducedScalar, SameScalar, scalar };
+
+/// `secret + slope * x`: the share for `x` of a secret that any two shares give away.
+#[total]
+pub fn share(secret: &Fr, slope: &Fr, x: &Fr) -> Fr
+    requires { ReducedScalar secret.now × ReducedScalar slope.now }
+    ensures {
+        ReducedScalar result
+            × SameScalar (scalar result) (scalar secret.now + scalar slope.now * scalar x.now)
+    }
+{
+    let step = <Fr as FrLaws>::mul(slope, x);
+    <Fr as FrLaws>::add(secret, &step)
+}

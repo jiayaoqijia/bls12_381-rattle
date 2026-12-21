@@ -1,0 +1,17 @@
+# Writes cases for the vector test, with the answers of the Rust crates `blst` and
+# `bls12_381`. It is a workspace of its own, so that nobody who only uses the library
+# has to build them.
+[package]
+name = "oracle"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[dependencies]
+blst = "=0.3.17"
+bls12_381 = { version = "=0.9.2", features = ["experimental"] }
+group = "=0.14.0"
+sha2 = "=0.10.9"
+
+[workspace]
